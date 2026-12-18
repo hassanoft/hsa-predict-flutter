@@ -119,7 +119,17 @@ class _DashboardState extends State<Dashboard>{
  hero(),card(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('Choisissez un championnat'),Row(children:[logo(leagueLogoUrl(),size:42),const SizedBox(width:10),Expanded(child:Text(custom?customLeague.text:leagues[league]['name'],style:const TextStyle(fontWeight:FontWeight.bold,fontSize:16))),TextButton.icon(onPressed:editLogoUrls,icon:const Icon(Icons.image_outlined),label:const Text('Logos'))]),
  Wrap(spacing:8,runSpacing:8,children:[for(var i=0;i<leagues.length;i++)
  ChoiceChip(label:Text(leagues[i]['iffhsRank']==null?leagues[i]['name']:"${leagues[i]['iffhsRank']}. ${leagues[i]['name']}"),selected:!custom&&i==league,onSelected:(_){setState((){custom=false;league=i;season=(leagues[i]['season'] as String?)??'2026-2027';home=0;away=1;selectedCustomId=null;customHome.clear();customAway.clear();result=null;activePrior=null;});})]),
- if(!custom)Text("Clubs de référence : ${leagues[league]['teamsSeason']??season} • ${leagues[league]['teamsVerified']==true?'liste vérifiée':'liste à vérifier']",style:TextStyle(color:leagues[league]['teamsVerified']==true?mint:Colors.orangeAccent,fontSize:12)),
+ if (!custom)
+  Text(
+    "Clubs de référence : ${leagues[league]['teamsSeason'] ?? season} • "
+    "${leagues[league]['teamsVerified'] == true ? 'liste vérifiée' : 'liste à vérifier'}",
+    style: TextStyle(
+      color: leagues[league]['teamsVerified'] == true
+          ? mint
+          : Colors.orangeAccent,
+      fontSize: 12,
+    ),
+  ),
  SwitchListTile(title:const Text('Autres équipes / championnats'),subtitle:const Text('Saisie manuelle sans API'),value:custom,onChanged:(v)=>setState((){custom=v;result=null;})),
  const SizedBox(height:16),if(manualTeams)...[if(custom)...[TextField(controller:customLeague,decoration:const InputDecoration(labelText:'Nom du championnat'),onChanged:(_)=>setState(()=>selectedCustomId=null)),const SizedBox(height:10),TextField(controller:customCountry,decoration:const InputDecoration(labelText:'Pays / région (facultatif)')),const SizedBox(height:10)] else const Text('Liste de clubs non intégrée pour cette compétition : saisie manuelle des équipes.'),TextField(controller:customHome,decoration:const InputDecoration(labelText:'Équipe domicile'),onChanged:(_)=>setState((){result=null;activePrior=null;})),const SizedBox(height:12),TextField(controller:customAway,decoration:const InputDecoration(labelText:'Équipe extérieur'),onChanged:(_)=>setState((){result=null;activePrior=null;})),if(custom)...[const SizedBox(height:8),OutlinedButton.icon(onPressed:createCustomChampionship,icon:const Icon(Icons.save),label:const Text('Enregistrer / retrouver le championnat'))]] else ...[pick(true),const SizedBox(height:12),pick(false)]])),
  championshipStatsCard(),
