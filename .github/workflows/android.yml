@@ -14,14 +14,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: subosito/flutter-action@v2
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.29.3'
           channel: stable
@@ -29,21 +32,44 @@ jobs:
 
       - name: Generate Android platform
         run: |
-          flutter create --platforms=android --org com.hsa --project-name hsa_predict /tmp/platform
+          flutter create \
+            --platforms=android \
+            --org com.hsa \
+            --project-name hsa_predict \
+            /tmp/platform
+
           cp -a /tmp/platform/android ./android
-          cp -a launcher/. android/app/src/main/res/
+
+          if [ -d launcher ]; then
+            mkdir -p android/app/src/main/res
+            cp -a launcher/. android/app/src/main/res/
+          fi
 
           python3 - <<'PY'
           from pathlib import Path
+          import re
 
+          # Configuration du manifeste Android
           manifest = Path('android/app/src/main/AndroidManifest.xml')
-          manifest.write_text(
-              manifest.read_text().replace(
-                  'android:label="hsa_predict"',
-                  'android:label="HSA PREDICT"'
+          content = manifest.read_text()
+
+          permission = '<uses-permission android:name="android.permission.INTERNET"/>'
+
+          if permission not in content:
+              content = content.replace(
+                  '<application',
+                  permission + '\n    <application',
+                  1
               )
+
+          content = content.replace(
+              'android:label="hsa_predict"',
+              'android:label="HSA PREDICT"'
           )
 
+          manifest.write_text(content)
+
+          # Configuration du NDK
           gradle_files = [
               Path('android/app/build.gradle.kts'),
               Path('android/app/build.gradle')
@@ -56,34 +82,29 @@ jobs:
 
           content = gradle.read_text()
 
-          if 'ndkVersion' not in content:
-              if gradle.suffix == '.kts':
-                  ndk_line = '    ndkVersion = "27.0.12077973"\n'
-              else:
-                  ndk_line = '    ndkVersion "27.0.12077973"\n'
-
-              content = content.replace(
-                  'android {',
-                  'android {\n' + ndk_line,
-                  1
-              )
-
+          if gradle.suffix == '.kts':
+              replacement = 'ndkVersion = "27.0.12077973"'
           else:
-              import re
-              if gradle.suffix == '.kts':
-                  replacement = 'ndkVersion = "27.0.12077973"'
-              else:
-                  replacement = 'ndkVersion "27.0.12077973"'
+              replacement = 'ndkVersion "27.0.12077973"'
 
+          if re.search(r'ndkVersion\s*(?:=\s*)?["\'][^"\']+["\']', content):
               content = re.sub(
                   r'ndkVersion\s*(?:=\s*)?["\'][^"\']+["\']',
                   replacement,
                   content,
                   count=1
               )
+          else:
+              content = content.replace(
+                  'android {',
+                  'android {\n    ' + replacement,
+                  1
+              )
 
           gradle.write_text(content)
-          print("NDK configuré :", gradle)
+
+          print("Autorisation Internet configurée.")
+          print("NDK configuré :", replacement)
           PY
 
       - name: Setup Gradle cache
@@ -98,7 +119,8 @@ jobs:
       - name: Build APK
         run: flutter build apk --release
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: HSA-PREDICT-Android-APK
           path: build/app/outputs/flutter-apk/app-release.apk
