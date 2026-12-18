@@ -3,497 +3,716 @@
     "name": "Premier League",
     "teams": [
       {
-        "name": "Arsenal",
-        "id": 42
+        "name": "AFC Bournemouth"
       },
       {
-        "name": "Aston Villa",
-        "id": 66
+        "name": "Arsenal"
       },
       {
-        "name": "Bournemouth",
-        "id": 35
+        "name": "Aston Villa"
       },
       {
-        "name": "Brentford",
-        "id": 55
+        "name": "Brentford"
       },
       {
-        "name": "Brighton",
-        "id": 51
+        "name": "Brighton & Hove Albion"
       },
       {
-        "name": "Burnley",
-        "id": 44
+        "name": "Chelsea"
       },
       {
-        "name": "Chelsea",
-        "id": 49
+        "name": "Coventry City"
       },
       {
-        "name": "Crystal Palace",
-        "id": 52
+        "name": "Crystal Palace"
       },
       {
-        "name": "Everton",
-        "id": 45
+        "name": "Everton"
       },
       {
-        "name": "Fulham",
-        "id": 36
+        "name": "Fulham"
       },
       {
-        "name": "Leeds",
-        "id": 63
+        "name": "Hull City"
       },
       {
-        "name": "Liverpool",
-        "id": 40
+        "name": "Ipswich Town"
       },
       {
-        "name": "Manchester City",
-        "id": 50
+        "name": "Leeds United"
       },
       {
-        "name": "Manchester United",
-        "id": 33
+        "name": "Liverpool"
       },
       {
-        "name": "Newcastle",
-        "id": 34
+        "name": "Manchester City"
       },
       {
-        "name": "Nottingham Forest",
-        "id": 65
+        "name": "Manchester United"
       },
       {
-        "name": "Sunderland",
-        "id": 746
+        "name": "Newcastle United"
       },
       {
-        "name": "Tottenham",
-        "id": 47
+        "name": "Nottingham Forest"
       },
       {
-        "name": "West Ham",
-        "id": 48
+        "name": "Sunderland"
       },
       {
-        "name": "Wolves",
-        "id": 39
+        "name": "Tottenham Hotspur"
       }
     ],
     "country": "Angleterre",
     "iffhsRank": 1,
     "category": "top10_iffhs_2025",
     "season": "2026-2027",
-    "teamsSeason": "2025-2026",
-    "teamsVerified": false
+    "teamsSeason": "2026-2027",
+    "teamsVerified": true
   },
   {
     "name": "La Liga",
     "teams": [
       {
-        "name": "Real Madrid",
-        "id": 541
+        "name": "Athletic Club"
       },
       {
-        "name": "FC Barcelone",
-        "id": 529
+        "name": "Atlético de Madrid"
       },
       {
-        "name": "Atlético Madrid",
-        "id": 530
+        "name": "CA Osasuna"
       },
       {
-        "name": "Séville",
-        "id": 536
+        "name": "Celta"
       },
       {
-        "name": "Real Sociedad",
-        "id": 548
+        "name": "Deportivo Alavés"
       },
       {
-        "name": "Villarreal",
-        "id": 533
+        "name": "Elche CF"
       },
       {
-        "name": "Betis",
-        "id": 543
+        "name": "FC Barcelona"
       },
       {
-        "name": "Athletic Bilbao",
-        "id": 531
+        "name": "Getafe CF"
       },
       {
-        "name": "Valence",
-        "id": 532
+        "name": "Levante UD"
       },
       {
-        "name": "Gérone",
-        "id": 547
+        "name": "Málaga CF"
       },
       {
-        "name": "Celta Vigo",
-        "id": 538
+        "name": "Racing de Santander"
       },
       {
-        "name": "Osasuna",
-        "id": 727
+        "name": "Rayo Vallecano"
       },
       {
-        "name": "Getafe",
-        "id": 546
+        "name": "RC Deportivo"
       },
       {
-        "name": "Majorque",
-        "id": 798
+        "name": "RCD Espanyol"
       },
       {
-        "name": "Rayo Vallecano",
-        "id": 728
+        "name": "Real Betis"
       },
       {
-        "name": "Alavés",
-        "id": 542
+        "name": "Real Madrid"
       },
       {
-        "name": "Espanyol",
-        "id": 540
+        "name": "Real Sociedad"
       },
       {
-        "name": "Levante",
-        "id": 539
+        "name": "Sevilla FC"
       },
       {
-        "name": "Elche",
-        "id": 797
+        "name": "Valencia CF"
       },
       {
-        "name": "Oviedo",
-        "id": 718
+        "name": "Villarreal CF"
       }
     ],
     "country": "Espagne",
     "iffhsRank": 2,
     "category": "top10_iffhs_2025",
     "season": "2026-2027",
-    "teamsSeason": "2025-2026",
-    "teamsVerified": false
+    "teamsSeason": "2026-2027",
+    "teamsVerified": true
   },
   {
     "name": "Brasileirão Série A",
-    "teams": [],
+    "teams": [
+      {
+        "name": "Athletico Paranaense"
+      },
+      {
+        "name": "Atlético Mineiro"
+      },
+      {
+        "name": "Bahia"
+      },
+      {
+        "name": "Botafogo"
+      },
+      {
+        "name": "Chapecoense"
+      },
+      {
+        "name": "Corinthians"
+      },
+      {
+        "name": "Coritiba"
+      },
+      {
+        "name": "Cruzeiro"
+      },
+      {
+        "name": "Flamengo"
+      },
+      {
+        "name": "Fluminense"
+      },
+      {
+        "name": "Grêmio"
+      },
+      {
+        "name": "Internacional"
+      },
+      {
+        "name": "Mirassol"
+      },
+      {
+        "name": "Palmeiras"
+      },
+      {
+        "name": "Red Bull Bragantino"
+      },
+      {
+        "name": "Remo"
+      },
+      {
+        "name": "Santos FC"
+      },
+      {
+        "name": "São Paulo"
+      },
+      {
+        "name": "Vasco da Gama"
+      },
+      {
+        "name": "Vitória"
+      }
+    ],
     "country": "Brésil",
     "iffhsRank": 3,
     "category": "top10_iffhs_2025",
-    "season": "2026-2027",
-    "teamsSeason": null,
-    "teamsVerified": false
+    "season": "2026",
+    "teamsSeason": "2026",
+    "teamsVerified": true
   },
   {
     "name": "Serie A",
     "teams": [
       {
-        "name": "Juventus",
-        "id": 496
+        "name": "Atalanta"
       },
       {
-        "name": "Inter Milan",
-        "id": 505
+        "name": "Bologna"
       },
       {
-        "name": "AC Milan",
-        "id": 489
+        "name": "Cagliari"
       },
       {
-        "name": "Naples",
-        "id": 492
+        "name": "Como"
       },
       {
-        "name": "Roma",
-        "id": 497
+        "name": "Fiorentina"
       },
       {
-        "name": "Lazio",
-        "id": 487
+        "name": "Frosinone"
       },
       {
-        "name": "Atalanta",
-        "id": 499
+        "name": "Genoa"
       },
       {
-        "name": "Fiorentina",
-        "id": 502
+        "name": "Inter"
       },
       {
-        "name": "Bologne",
-        "id": 500
+        "name": "Juventus"
       },
       {
-        "name": "Torino",
-        "id": 503
+        "name": "Lazio"
       },
       {
-        "name": "Gênes",
-        "id": 495
+        "name": "Lecce"
       },
       {
-        "name": "Udinese",
-        "id": 494
+        "name": "AC Milan"
       },
       {
-        "name": "Cagliari",
-        "id": 490
+        "name": "Monza"
       },
       {
-        "name": "Lecce",
-        "id": 867
+        "name": "Napoli"
       },
       {
-        "name": "Vérone",
-        "id": 504
+        "name": "Parma"
       },
       {
-        "name": "Parme",
-        "id": 523
+        "name": "Roma"
       },
       {
-        "name": "Côme",
-        "id": 895
+        "name": "Sassuolo"
       },
       {
-        "name": "Sassuolo",
-        "id": 488
+        "name": "Torino"
       },
       {
-        "name": "Cremonese",
-        "id": 520
+        "name": "Udinese"
       },
       {
-        "name": "Pise",
-        "id": 801
+        "name": "Venezia"
       }
     ],
     "country": "Italie",
     "iffhsRank": 4,
     "category": "top10_iffhs_2025",
     "season": "2026-2027",
-    "teamsSeason": "2025-2026",
-    "teamsVerified": false
+    "teamsSeason": "2026-2027",
+    "teamsVerified": true
   },
   {
     "name": "Bundesliga",
     "teams": [
       {
-        "name": "Bayern Munich",
-        "id": 157
+        "name": "Bayern Munich"
       },
       {
-        "name": "Dortmund",
-        "id": 165
+        "name": "Borussia Dortmund"
       },
       {
-        "name": "Leverkusen",
-        "id": 168
+        "name": "RB Leipzig"
       },
       {
-        "name": "RB Leipzig",
-        "id": 173
+        "name": "VfB Stuttgart"
       },
       {
-        "name": "Stuttgart",
-        "id": 172
+        "name": "TSG Hoffenheim"
       },
       {
-        "name": "Eintracht Francfort",
-        "id": 169
+        "name": "Bayer 04 Leverkusen"
       },
       {
-        "name": "Fribourg",
-        "id": 160
+        "name": "SC Freiburg"
       },
       {
-        "name": "Wolfsburg",
-        "id": 161
+        "name": "Eintracht Frankfurt"
       },
       {
-        "name": "Mönchengladbach",
-        "id": 163
+        "name": "FC Augsburg"
       },
       {
-        "name": "Hoffenheim",
-        "id": 167
+        "name": "1. FSV Mainz 05"
       },
       {
-        "name": "Mayence",
-        "id": 164
+        "name": "1. FC Union Berlin"
       },
       {
-        "name": "Werder Brême",
-        "id": 162
+        "name": "Borussia Mönchengladbach"
       },
       {
-        "name": "Augsbourg",
-        "id": 170
+        "name": "Hamburger SV"
       },
       {
-        "name": "Union Berlin",
-        "id": 182
+        "name": "1. FC Köln"
       },
       {
-        "name": "Heidenheim",
-        "id": 180
+        "name": "SV Werder Bremen"
       },
       {
-        "name": "St. Pauli",
-        "id": 186
+        "name": "FC Schalke 04"
       },
       {
-        "name": "Cologne",
-        "id": 192
+        "name": "SV Elversberg"
       },
       {
-        "name": "Hambourg",
-        "id": 175
+        "name": "SC Paderborn 07"
       }
     ],
     "country": "Allemagne",
     "iffhsRank": 5,
     "category": "top10_iffhs_2025",
     "season": "2026-2027",
-    "teamsSeason": "2025-2026",
-    "teamsVerified": false
+    "teamsSeason": "2026-2027",
+    "teamsVerified": true
   },
   {
     "name": "Ligue 1",
     "teams": [
       {
-        "name": "PSG",
-        "id": 85
+        "name": "Angers SCO"
       },
       {
-        "name": "Marseille",
-        "id": 81
+        "name": "AS Monaco"
       },
       {
-        "name": "Lyon",
-        "id": 80
+        "name": "AJ Auxerre"
       },
       {
-        "name": "Monaco",
-        "id": 91
+        "name": "ESTAC Troyes"
       },
       {
-        "name": "Lille",
-        "id": 79
+        "name": "Le Havre AC"
       },
       {
-        "name": "Nice",
-        "id": 84
+        "name": "Le Mans FC"
       },
       {
-        "name": "Lens",
-        "id": 116
+        "name": "FC Lorient"
       },
       {
-        "name": "Rennes",
-        "id": 94
+        "name": "LOSC Lille"
       },
       {
-        "name": "Strasbourg",
-        "id": 95
+        "name": "Olympique Lyonnais"
       },
       {
-        "name": "Nantes",
-        "id": 83
+        "name": "Olympique de Marseille"
       },
       {
-        "name": "Toulouse",
-        "id": 96
+        "name": "OGC Nice"
       },
       {
-        "name": "Brest",
-        "id": 106
+        "name": "Paris FC"
       },
       {
-        "name": "Reims",
-        "id": 93
+        "name": "Paris Saint-Germain"
       },
       {
-        "name": "Montpellier",
-        "id": 82
+        "name": "RC Lens"
       },
       {
-        "name": "Auxerre",
-        "id": 108
+        "name": "RC Strasbourg Alsace"
       },
       {
-        "name": "Angers",
-        "id": 77
+        "name": "Stade Brestois 29"
       },
       {
-        "name": "Le Havre",
-        "id": 111
+        "name": "Stade Rennais FC"
       },
       {
-        "name": "Lorient",
-        "id": 97
-      },
-      {
-        "name": "Metz",
-        "id": 112
-      },
-      {
-        "name": "Paris FC",
-        "id": 1063
+        "name": "Toulouse FC"
       }
     ],
     "country": "France",
     "iffhsRank": 6,
     "category": "top10_iffhs_2025",
     "season": "2026-2027",
-    "teamsSeason": "2025-2026",
-    "teamsVerified": false
+    "teamsSeason": "2026-2027",
+    "teamsVerified": true
   },
   {
     "name": "Primeira Liga",
-    "teams": [],
+    "teams": [
+      {
+        "name": "FC Porto"
+      },
+      {
+        "name": "SL Benfica"
+      },
+      {
+        "name": "Sporting CP"
+      },
+      {
+        "name": "Santa Clara"
+      },
+      {
+        "name": "FC Arouca"
+      },
+      {
+        "name": "SC Braga"
+      },
+      {
+        "name": "Gil Vicente FC"
+      },
+      {
+        "name": "Académico de Viseu"
+      },
+      {
+        "name": "FC Alverca"
+      },
+      {
+        "name": "FC Famalicão"
+      },
+      {
+        "name": "CD Nacional"
+      },
+      {
+        "name": "Moreirense FC"
+      },
+      {
+        "name": "Vitória SC"
+      },
+      {
+        "name": "Estrela Amadora"
+      },
+      {
+        "name": "Rio Ave FC"
+      },
+      {
+        "name": "Casa Pia AC"
+      },
+      {
+        "name": "Marítimo"
+      },
+      {
+        "name": "Estoril Praia"
+      }
+    ],
     "country": "Portugal",
     "iffhsRank": 7,
     "category": "top10_iffhs_2025",
     "season": "2026-2027",
-    "teamsSeason": null,
-    "teamsVerified": false
+    "teamsSeason": "2026-2027",
+    "teamsVerified": true
   },
   {
     "name": "Liga Profesional",
-    "teams": [],
+    "teams": [
+      {
+        "name": "Argentinos Juniors"
+      },
+      {
+        "name": "Estudiantes de Río Cuarto"
+      },
+      {
+        "name": "Aldosivi"
+      },
+      {
+        "name": "Banfield"
+      },
+      {
+        "name": "Barracas Central"
+      },
+      {
+        "name": "Belgrano"
+      },
+      {
+        "name": "Boca Juniors"
+      },
+      {
+        "name": "Central Córdoba"
+      },
+      {
+        "name": "Gimnasia y Esgrima de Mendoza"
+      },
+      {
+        "name": "Huracán"
+      },
+      {
+        "name": "Independiente"
+      },
+      {
+        "name": "Lanús"
+      },
+      {
+        "name": "Newell's Old Boys"
+      },
+      {
+        "name": "Platense"
+      },
+      {
+        "name": "River Plate"
+      },
+      {
+        "name": "Rosario Central"
+      },
+      {
+        "name": "San Lorenzo"
+      },
+      {
+        "name": "Sarmiento"
+      },
+      {
+        "name": "Talleres"
+      },
+      {
+        "name": "Tigre"
+      },
+      {
+        "name": "Atlético Tucumán"
+      },
+      {
+        "name": "Unión"
+      },
+      {
+        "name": "Vélez Sarsfield"
+      },
+      {
+        "name": "Gimnasia La Plata"
+      },
+      {
+        "name": "Deportivo Riestra"
+      },
+      {
+        "name": "Estudiantes de La Plata"
+      },
+      {
+        "name": "Defensa y Justicia"
+      },
+      {
+        "name": "Independiente Rivadavia"
+      },
+      {
+        "name": "Instituto"
+      },
+      {
+        "name": "Racing Club"
+      }
+    ],
     "country": "Argentine",
     "iffhsRank": 8,
     "category": "top10_iffhs_2025",
-    "season": "2026-2027",
-    "teamsSeason": null,
-    "teamsVerified": false
+    "season": "2026",
+    "teamsSeason": "2026",
+    "teamsVerified": true
   },
   {
     "name": "Eredivisie",
-    "teams": [],
+    "teams": [
+      {
+        "name": "ADO Den Haag"
+      },
+      {
+        "name": "Ajax"
+      },
+      {
+        "name": "AZ"
+      },
+      {
+        "name": "Excelsior Rotterdam"
+      },
+      {
+        "name": "FC Groningen"
+      },
+      {
+        "name": "FC Twente"
+      },
+      {
+        "name": "FC Utrecht"
+      },
+      {
+        "name": "Feyenoord"
+      },
+      {
+        "name": "Fortuna Sittard"
+      },
+      {
+        "name": "Go Ahead Eagles"
+      },
+      {
+        "name": "N.E.C. Nijmegen"
+      },
+      {
+        "name": "PEC Zwolle"
+      },
+      {
+        "name": "PSV"
+      },
+      {
+        "name": "SC Cambuur"
+      },
+      {
+        "name": "sc Heerenveen"
+      },
+      {
+        "name": "Sparta Rotterdam"
+      },
+      {
+        "name": "Telstar"
+      },
+      {
+        "name": "Willem II"
+      }
+    ],
     "country": "Pays-Bas",
     "iffhsRank": 9,
     "category": "top10_iffhs_2025",
     "season": "2026-2027",
-    "teamsSeason": null,
-    "teamsVerified": false
+    "teamsSeason": "2026-2027",
+    "teamsVerified": true
   },
   {
     "name": "Categoría Primera A",
-    "teams": [],
+    "teams": [
+      {
+        "name": "Águilas Doradas"
+      },
+      {
+        "name": "Alianza FC"
+      },
+      {
+        "name": "América de Cali"
+      },
+      {
+        "name": "Deportivo Pasto"
+      },
+      {
+        "name": "Atlético Bucaramanga"
+      },
+      {
+        "name": "Atlético Nacional"
+      },
+      {
+        "name": "Boyacá Chicó"
+      },
+      {
+        "name": "Cúcuta Deportivo"
+      },
+      {
+        "name": "Deportivo Cali"
+      },
+      {
+        "name": "Independiente Medellín"
+      },
+      {
+        "name": "Deportivo Pereira"
+      },
+      {
+        "name": "Deportes Tolima"
+      },
+      {
+        "name": "Fortaleza CEIF"
+      },
+      {
+        "name": "Independiente Santa Fe"
+      },
+      {
+        "name": "Internacional de Bogotá"
+      },
+      {
+        "name": "Jaguares de Córdoba"
+      },
+      {
+        "name": "Junior"
+      },
+      {
+        "name": "Llaneros FC"
+      },
+      {
+        "name": "Millonarios"
+      },
+      {
+        "name": "Once Caldas"
+      }
+    ],
     "country": "Colombie",
     "iffhsRank": 10,
     "category": "top10_iffhs_2025",
-    "season": "2026-2027",
-    "teamsSeason": null,
-    "teamsVerified": false
+    "season": "2026",
+    "teamsSeason": "2026",
+    "teamsVerified": true
   }
 ]

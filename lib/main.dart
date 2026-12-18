@@ -28,7 +28,7 @@ class _DashboardState extends State<Dashboard>{
  bool get manualTeams=>custom || (leagues.isNotEmpty && (leagues[league]['teams'] as List).length<2);
  String get homeName=>manualTeams?customHome.text.trim():team(home);
  String get awayName=>manualTeams?customAway.text.trim():team(away);
- Prediction? result; String? error;
+ Prediction? result; PredictionPrior? activePrior; String? error;
  final fields=<String,TextEditingController>{};
  final titles=['Accueil','Historique','Mes stats','Paramètres','À propos'];
  final icons=[Icons.home_rounded,Icons.history,Icons.bar_chart_rounded,Icons.settings,Icons.info_outline];
@@ -41,7 +41,7 @@ class _DashboardState extends State<Dashboard>{
   final savedChampionships=store!.championships;
   if(!mounted)return;
   setState((){leagues=data;history=jsonDecode(prefs.getString('history')??'[]') as List;
-   for(final c in savedChampionships){ if(!(leagues.any((e)=>e['id']==c.id))) { leagues.add({'id':c.id,'name':c.name,'country':c.country,'teams':c.teams,'category':'other','season':c.season}); } }
+   for(final c in savedChampionships){ if(!(leagues.any((e)=>e['id']==c.id))) { leagues.add({'id':c.id,'name':c.name,'country':c.country,'teams':c.teams,'category':'other','season':c.season,'teamsSeason':c.season,'teamsVerified':false}); } }
    logoUrls=Map<String,String>.from(jsonDecode(prefs.getString('logo_urls')??'{}'));
    rho=(prefs.getDouble('rho')??-0.1).clamp(-0.25,0.0).toDouble();no00=prefs.getBool('no00')??false;ready=true;});
  }
@@ -63,11 +63,17 @@ class _DashboardState extends State<Dashboard>{
   leagueCtl.dispose();homeCtl.dispose();awayCtl.dispose();
  }
  String pct(double p)=>'${(p*100).toStringAsFixed(1).replaceAll('.',',')} %';
- String get currentLeagueId => custom ? (selectedCustomId ?? 'custom_pending') : 'iffhs_${leagues[league]['iffhsRank'] ?? league+1}_2025';
+ String get currentLeagueId {
+  if(custom) return selectedCustomId ?? 'custom_pending';
+  final entry=leagues[league];
+  if(entry['id'] is String) return entry['id'] as String;
+  final rank=entry['iffhsRank'] ?? league+1;
+  return 'iffhs_${rank}_2025';
+ }
  Future<void> createCustomChampionship() async {
   try {
    final c=await store!.addCustomChampionship(name:customLeague.text,country:customCountry.text,season:season);
-   setState((){selectedCustomId=c.id; if(!leagues.any((e)=>e['id']==c.id)){leagues.add({'id':c.id,'name':c.name,'country':c.country,'teams':c.teams,'category':'other','season':c.season});} error=null;});
+   setState((){selectedCustomId=c.id; if(!leagues.any((e)=>e['id']==c.id)){leagues.add({'id':c.id,'name':c.name,'country':c.country,'teams':c.teams,'category':'other','season':c.season,'teamsSeason':c.season,'teamsVerified':false});} error=null;});
   } on FormatException catch(e){setState(()=>error=e.message);}
  }
  void calculate(){
@@ -79,10 +85,11 @@ class _DashboardState extends State<Dashboard>{
     if(v==null||!v.isFinite||v<=1)throw FormatException('Cote invalide : $k (doit être > 1).');
     odds[k]=v;
    }
-   if(homeName.isEmpty||awayName.isEmpty||homeName.toLowerCase()==awayName.toLowerCase())throw const FormatException('Indique deux équipes différentes.');
+   if(homeName.isEmpty||awayName.isEmpty||normalizeName(homeName)==normalizeName(awayName))throw const FormatException('Indique deux équipes différentes.');
    if(custom && selectedCustomId==null)throw const FormatException('Enregistre ou sélectionne d’abord le championnat personnalisé.');
-   final r=predict(odds,rho,no00);
-   setState((){result=r;error=null;history.insert(0,{'id':'match_${DateTime.now().microsecondsSinceEpoch}','date':DateTime.now().toIso8601String(),
+   final prior=store!.predictionPrior(currentLeagueId,season,homeName,awayName);
+   final r=predict(odds,rho,no00,prior:prior);
+   setState((){result=r;activePrior=prior;error=null;history.insert(0,{'id':'match_${DateTime.now().microsecondsSinceEpoch}','date':DateTime.now().toIso8601String(),
    'championshipId':currentLeagueId,'season':season,'league':custom?(customLeague.text.trim().isEmpty?'Autre championnat':customLeague.text.trim()):leagues[league]['name'],'home':homeName,'away':awayName,
    'top':r.top.map((s)=>[s.home,s.away,s.p]).toList(),'actual':null,'validated':false});
 });save();
@@ -100,7 +107,7 @@ class _DashboardState extends State<Dashboard>{
  decoration:InputDecoration(labelText:isHome?'Domicile':'Extérieur',prefixIcon:Padding(padding:const EdgeInsets.all(8),child:logo(teamLogoUrl(team(isHome?home:away)),size:26))),
  items:[for(var i=0;i<teams.length;i++) if(i!=(isHome?away:home))
  DropdownMenuItem(value:i,child:Row(children:[logo(teamLogoUrl(team(i)),size:28),const SizedBox(width:9),Flexible(child:Text(team(i),overflow:TextOverflow.ellipsis))]))],
- onChanged:(v){if(v!=null)setState((){if(isHome){home=v;}else{away=v;}result=null;});});
+ onChanged:(v){if(v!=null)setState((){if(isHome){home=v;}else{away=v;}result=null;activePrior=null;});});
  Widget hero()=>Container(height:180,margin:const EdgeInsets.only(bottom:16),padding:const EdgeInsets.all(18),
  decoration:BoxDecoration(borderRadius:BorderRadius.circular(20),border:Border.all(color:mint.withOpacity(.5)),
  gradient:const LinearGradient(colors:[Color(0xff103b30),bg])),
@@ -111,9 +118,10 @@ class _DashboardState extends State<Dashboard>{
  Widget dashboard()=>Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
  hero(),card(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('Choisissez un championnat'),Row(children:[logo(leagueLogoUrl(),size:42),const SizedBox(width:10),Expanded(child:Text(custom?customLeague.text:leagues[league]['name'],style:const TextStyle(fontWeight:FontWeight.bold,fontSize:16))),TextButton.icon(onPressed:editLogoUrls,icon:const Icon(Icons.image_outlined),label:const Text('Logos'))]),
  Wrap(spacing:8,runSpacing:8,children:[for(var i=0;i<leagues.length;i++)
- ChoiceChip(label:Text(leagues[i]['name']),selected:!custom&&i==league,onSelected:(_){setState((){custom=false;league=i;home=0;away=1;selectedCustomId=null;customHome.clear();customAway.clear();result=null;});})]),
+ ChoiceChip(label:Text(leagues[i]['iffhsRank']==null?leagues[i]['name']:"${leagues[i]['iffhsRank']}. ${leagues[i]['name']}"),selected:!custom&&i==league,onSelected:(_){setState((){custom=false;league=i;season=(leagues[i]['season'] as String?)??'2026-2027';home=0;away=1;selectedCustomId=null;customHome.clear();customAway.clear();result=null;activePrior=null;});})]),
+ if(!custom)Text("Clubs de référence : ${leagues[league]['teamsSeason']??season} • ${leagues[league]['teamsVerified']==true?'liste vérifiée':'liste à vérifier']",style:TextStyle(color:leagues[league]['teamsVerified']==true?mint:Colors.orangeAccent,fontSize:12)),
  SwitchListTile(title:const Text('Autres équipes / championnats'),subtitle:const Text('Saisie manuelle sans API'),value:custom,onChanged:(v)=>setState((){custom=v;result=null;})),
- const SizedBox(height:16),if(manualTeams)...[if(custom)...[TextField(controller:customLeague,decoration:const InputDecoration(labelText:'Nom du championnat'),onChanged:(_)=>setState(()=>selectedCustomId=null)),const SizedBox(height:10),TextField(controller:customCountry,decoration:const InputDecoration(labelText:'Pays / région (facultatif)')),const SizedBox(height:10)] else const Text('Liste de clubs non intégrée pour cette compétition : saisie manuelle des équipes.'),TextField(controller:customHome,decoration:const InputDecoration(labelText:'Équipe domicile'),onChanged:(_)=>setState(()=>result=null)),const SizedBox(height:12),TextField(controller:customAway,decoration:const InputDecoration(labelText:'Équipe extérieur'),onChanged:(_)=>setState(()=>result=null)),if(custom)...[const SizedBox(height:8),OutlinedButton.icon(onPressed:createCustomChampionship,icon:const Icon(Icons.save),label:const Text('Enregistrer / retrouver le championnat'))]] else ...[pick(true),const SizedBox(height:12),pick(false)]])),
+ const SizedBox(height:16),if(manualTeams)...[if(custom)...[TextField(controller:customLeague,decoration:const InputDecoration(labelText:'Nom du championnat'),onChanged:(_)=>setState(()=>selectedCustomId=null)),const SizedBox(height:10),TextField(controller:customCountry,decoration:const InputDecoration(labelText:'Pays / région (facultatif)')),const SizedBox(height:10)] else const Text('Liste de clubs non intégrée pour cette compétition : saisie manuelle des équipes.'),TextField(controller:customHome,decoration:const InputDecoration(labelText:'Équipe domicile'),onChanged:(_)=>setState((){result=null;activePrior=null;})),const SizedBox(height:12),TextField(controller:customAway,decoration:const InputDecoration(labelText:'Équipe extérieur'),onChanged:(_)=>setState((){result=null;activePrior=null;})),if(custom)...[const SizedBox(height:8),OutlinedButton.icon(onPressed:createCustomChampionship,icon:const Icon(Icons.save),label:const Text('Enregistrer / retrouver le championnat'))]] else ...[pick(true),const SizedBox(height:12),pick(false)]])),
  championshipStatsCard(),
  group('Résultat du match · 1X2',['V1','X','V2']),group('Double chance',['1X','12','X2']),
  group('Les deux équipes marquent',['BTTS OUI','BTTS NON']),
@@ -125,13 +133,29 @@ class _DashboardState extends State<Dashboard>{
  Widget championshipStatsCard(){
   if(store==null)return const SizedBox.shrink();
   final id=currentLeagueId; final st=store!.competitionStats(id,season);
-  return card(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading('Profil statistique · ${custom?customLeague.text:leagues[league]['name']}'),
-   DropdownButton<String>(value:season,items:const [DropdownMenuItem(value:'2025-2026',child:Text('2025-2026')),DropdownMenuItem(value:'2026-2027',child:Text('2026-2027')),DropdownMenuItem(value:'2027-2028',child:Text('2027-2028'))],onChanged:(v){if(v!=null)setState(()=>season=v);}),
+  final hs=homeName.isEmpty?null:store!.teamStats(id,season,homeName);
+  final awayTeamStats=awayName.isEmpty?null:store!.teamStats(id,season,awayName);
+  Widget teamLine(String label,TeamStats? t)=>t==null?const SizedBox.shrink():Padding(
+   padding:const EdgeInsets.only(top:8),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    Text('$label · ${t.played} match(s) • ${t.wins} V / ${t.draws} N / ${t.losses} D'),
+    Text('Buts marqués / encaissés : ${t.avgScored.toStringAsFixed(2)} / ${t.avgConceded.toStringAsFixed(2)}'),
+    Text('À domicile : ${t.homePlayed} m. • ${t.avgHomeScored.toStringAsFixed(2)} marqués / ${t.avgHomeConceded.toStringAsFixed(2)} encaissés'),
+    Text('À l’extérieur : ${t.awayPlayed} m. • ${t.avgAwayScored.toStringAsFixed(2)} marqués / ${t.avgAwayConceded.toStringAsFixed(2)} encaissés'),
+    Text('5 derniers : ${t.last5Scored.toStringAsFixed(2)} marqués / ${t.last5Conceded.toStringAsFixed(2)} encaissés'),
+    Text('10 derniers : ${t.last10Scored.toStringAsFixed(2)} marqués / ${t.last10Conceded.toStringAsFixed(2)} encaissés'),
+    Text("Forme récente : ${t.form5.isEmpty?'—':t.form5}"),
+   ]));
+  return card(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[heading("Profil statistique · ${custom?customLeague.text:leagues[league]['name']}"),
+   DropdownButton<String>(value:season,items:const [DropdownMenuItem(value:'2025-2026',child:Text('2025-2026')),DropdownMenuItem(value:'2026',child:Text('2026 (année civile)')),DropdownMenuItem(value:'2026-2027',child:Text('2026-2027')),DropdownMenuItem(value:'2027-2028',child:Text('2027-2028'))],onChanged:(v){if(v!=null)setState((){season=v;result=null;activePrior=null;});}),
    Text('$season • ${st.matches} match(s) validé(s)'),
-   Text('Moyenne buts / match : ${st.matches==0?'Données insuffisantes':st.total.toStringAsFixed(2)}'),
-   Text('Domicile : ${st.matches==0?'—':st.home.toStringAsFixed(2)} • Extérieur : ${st.matches==0?'—':st.away.toStringAsFixed(2)}'),
-   Text('5 derniers : ${st.matches<5?'Échantillon insuffisant':st.last5.toStringAsFixed(2)} • 10 derniers : ${st.matches<10?'Échantillon insuffisant':st.last10.toStringAsFixed(2)}'),
-   Text(st.reliable?'Fiabilité indicative : échantillon ≥ 30 matchs':'Fiabilité faible : 30 matchs validés minimum recommandés',style:TextStyle(color:st.reliable?mint:Colors.orangeAccent))]));
+   Text("Moyenne buts / match : ${st.matches==0?'Données insuffisantes':st.total.toStringAsFixed(2)}"),
+   Text("Buts domicile : ${st.matches==0?'—':st.home.toStringAsFixed(2)} • Buts extérieur : ${st.matches==0?'—':st.away.toStringAsFixed(2)}"),
+   Text("5 derniers · total : ${st.matches<5?'—':st.last5.toStringAsFixed(2)} • domicile : ${st.matches<5?'—':st.last5Home.toStringAsFixed(2)} • extérieur : ${st.matches<5?'—':st.last5Away.toStringAsFixed(2)}"),
+   Text("10 derniers · total : ${st.matches<10?'—':st.last10.toStringAsFixed(2)} • domicile : ${st.matches<10?'—':st.last10Home.toStringAsFixed(2)} • extérieur : ${st.matches<10?'—':st.last10Away.toStringAsFixed(2)}"),
+   Text(st.reliable?'Fiabilité indicative : échantillon ≥ 30 matchs':'Fiabilité faible : 30 matchs validés minimum recommandés',style:TextStyle(color:st.reliable?mint:Colors.orangeAccent)),
+   if(hs!=null||awayTeamStats!=null)...[const Divider(height:22),heading('Statistiques des équipes'),teamLine(homeName,hs),teamLine(awayName,awayTeamStats)],
+   if(st.matches==0)const Padding(padding:EdgeInsets.only(top:8),child:Text('Aucun résultat validé pour cette compétition et cette saison. Les données d’une autre compétition ou saison ne sont jamais réutilisées.')),
+  ]));
  }
  Widget resultCard(Prediction r){
  return card(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -143,6 +167,7 @@ class _DashboardState extends State<Dashboard>{
  Text('BTTS : ${pct(r.btts)}  •  Over 2,5 : ${pct(r.over25)}'),
  Text('Buts attendus : ${r.lh.toStringAsFixed(2)} — ${r.la.toStringAsFixed(2)}'),
  Text('Écart d’ajustement : ${r.error.toStringAsFixed(3)}'),
+ if(activePrior!=null) Text('Prior statistique local : ${activePrior!.leagueMatches} résultat(s) validé(s) dans cette compétition/saison'),
  const Text('Les scores sont classés par probabilité. Un 0-0 ou 1-1 peut rester plausible ; aucune garantie.')]));
  }
  Future<void> actual(int index) async {
@@ -150,10 +175,10 @@ class _DashboardState extends State<Dashboard>{
  if(item['validated']==true || item['actual']!=null)return;
  final h=TextEditingController(),a=TextEditingController();
  await showDialog<void>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Valider définitivement le score réel'),
- content:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[Text('${item['home']} — ${item['away']}'),Row(children:[Expanded(child:TextField(controller:h,keyboardType:TextInputType.number,decoration:const InputDecoration(labelText:'Domicile'))),const Text(' - '),Expanded(child:TextField(controller:a,keyboardType:TextInputType.number,decoration:const InputDecoration(labelText:'Extérieur'))])]),
+ content:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[Text("${item['home']} — ${item['away']}"),Row(children:[Expanded(child:TextField(controller:h,keyboardType:TextInputType.number,decoration:const InputDecoration(labelText:'Domicile'))),const Text(' - '),Expanded(child:TextField(controller:a,keyboardType:TextInputType.number,decoration:const InputDecoration(labelText:'Extérieur')))])]),
  actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('Annuler')),
  TextButton(onPressed:() async {final x=int.tryParse(h.text),y=int.tryParse(a.text);if(x==null||y==null||x<0||y<0||x>99||y>99)return;
- try {await store!.validate(matchId:item['id']??'legacy_${index}_${item['date']}',championshipId:item['championshipId']??'legacy_${item['league']}',season:item['season']??season,home:item['home'],away:item['away'],predictionDate:item['date'],predictionTop:(item['top'] as List).map((e)=>(e as List).map((v)=>v as num).toList()).toList(),homeGoals:x,awayGoals:y);
+ try {await store!.validate(matchId:item['id']??"legacy_${index}_${item['date']}",championshipId:item['championshipId']??"legacy_${item['league']}",season:item['season']??season,home:item['home'],away:item['away'],predictionDate:item['date'],predictionTop:(item['top'] as List).map((e)=>(e as List).map((v)=>v as num).toList()).toList(),homeGoals:x,awayGoals:y);
  setState((){item['actual']=[x,y];item['validated']=true;item['validatedAt']=DateTime.now().toUtc().toIso8601String();});await save();if(mounted)Navigator.pop(ctx);
  } on FormatException catch(e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(e.message)));}
  },child:const Text('Confirmer définitivement'))]));h.dispose();a.dispose();
@@ -161,10 +186,10 @@ class _DashboardState extends State<Dashboard>{
  Widget hist()=>Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
  heading('Historique'),if(history.isEmpty) const Text('Aucune analyse enregistrée.'),
  for(var i=0;i<history.length;i++) card(Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
- Text('${history[i]['home']} — ${history[i]['away']}',style:const TextStyle(fontWeight:FontWeight.bold)),
- Text('${history[i]['league']} • ${history[i]['date'].toString().split('T').first}'),
- Text('Score proposé : ${history[i]['top'][0][0]} - ${history[i]['top'][0][1]}'),
- if(history[i]['actual']!=null) Text('Score réel : ${history[i]['actual'][0]} - ${history[i]['actual'][1]}'),
+ Text("${history[i]['home']} — ${history[i]['away']}",style:const TextStyle(fontWeight:FontWeight.bold)),
+ Text("${history[i]['league']} • ${history[i]['date'].toString().split('T').first}"),
+ Text("Score proposé : ${history[i]['top'][0][0]} - ${history[i]['top'][0][1]}"),
+ if(history[i]['actual']!=null) Text("Score réel : ${history[i]['actual'][0]} - ${history[i]['actual'][1]}"),
  Wrap(children:[if(history[i]['validated']==true || history[i]['actual']!=null) const Chip(label:Text('Résultat validé')) else TextButton(onPressed:()=>actual(i),child:const Text('Saisir et valider le score réel'))])]))]);
  Widget stats(){
  final done=history.where((x)=>x['actual']!=null).toList();
